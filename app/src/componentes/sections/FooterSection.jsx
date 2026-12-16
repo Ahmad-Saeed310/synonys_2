@@ -2,8 +2,8 @@
 
 import React, { forwardRef } from "react";
 import Link from "next/link";
-import AnimatedText from "@/components/ui/AnimatedText";
-import BlueMarquee from "@/components/ui/BlueMarquee";
+import AnimatedText from "../ui/AnimatedIext";
+import BlueMarquee from "../ui/BlueMarquee";
 
 const NAV_ITEMS = ["Work", "Capabilities", "Studio", "Insights", "Contact"];
 const SOCIAL_ITEMS = ["Instagram", "Behance", "LinkedIn", "Awwwards"];
@@ -89,11 +89,11 @@ const FooterSection = forwardRef(
           {/* Center Giant Brand Wordmark + Legal Row */}
           <div className="flex flex-col items-start">
             <AnimatedText ref={wordmarkRef} as="div" variant="heroDisplay" mask>
-              SYNONYMS
+              SYNONYS
             </AnimatedText>
             <div className="w-full flex items-center justify-between pt-3 text-[12px] font-bold text-black">
               <span>We make the digital space a little less predictable.</span>
-              <span>&copy; 2026 SYNONYMS. ALL RIGHTS RESERVED.</span>
+              <span>&copy; 2026 SYNONYS. ALL RIGHTS RESERVED.</span>
             </div>
           </div>
 

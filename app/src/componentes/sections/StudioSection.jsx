@@ -1,7 +1,8 @@
 "use client";
 
 import React, { forwardRef } from "react";
-import AnimatedText from "@/components/ui/AnimatedText";
+import AnimatedText from "../ui/AnimatedIext";
+
 
 const StudioSection = forwardRef(
   ({ headerRef, cardRef, cardTitleRef, cardDescRef }, ref) => {

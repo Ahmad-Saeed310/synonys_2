@@ -1,7 +1,8 @@
 "use client";
 
 import React, { forwardRef } from "react";
-import AnimatedText from "@/components/ui/AnimatedText";
+import AnimatedText from "../ui/AnimatedIext";
+
 
 const StatementSection = forwardRef(
   ({ statementRef, inlineBoxRefs = [], centerImageRef, captionLeftRef, captionRightRef }, ref) => {
@@ -14,7 +15,7 @@ const StatementSection = forwardRef(
         {/* Large Editorial Statement with Inline Reveal Slots */}
         <div className="max-w-[1320px] mx-auto w-full">
           <AnimatedText ref={statementRef} as="h2" variant="statement" className="font-light">
-            at <strong className="font-bold">SYNONYMS</strong>, we bring{" "}
+            at <strong className="font-bold">SYNONYS</strong>, we bring{" "}
             <span
               ref={inlineBoxRefs[0]}
               className="inline-block align-middle w-[165px] h-[54px] bg-black mx-2 -mt-2"

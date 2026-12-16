@@ -1,7 +1,7 @@
 "use client";
 
 import React, { forwardRef } from "react";
-import AnimatedText from "@/components/ui/AnimatedText";
+import AnimatedText from "../ui/AnimatedIext";
 
 const DEFAULT_PROJECTS = [
   { id: 1, title: "Abstract Ribbon", image: "/images/project-1.jpg", curve: "left" },

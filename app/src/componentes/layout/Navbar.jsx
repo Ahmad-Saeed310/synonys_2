@@ -1,7 +1,9 @@
 "use client";
-
+import image from "next/image";
 import React, { forwardRef } from "react";
 import Link from "next/link";
+import { StaggerBlurEffect } from "../ui/stagger-blur-effect"
+
 
 const Navbar = forwardRef(({ className = "" }, ref) => {
   return (
@@ -15,19 +17,7 @@ const Navbar = forwardRef(({ className = "" }, ref) => {
         className="pointer-events-auto flex items-center gap-2 text-[#5B5B9A] font-medium text-[22px] tracking-[-0.03em]"
       >
         {/* Custom Geometric Mark Placeholder */}
-        <svg
-          width="26"
-          height="24"
-          viewBox="0 0 26 24"
-          fill="none"
-          className="text-[#4B4B7C]"
-        >
-          <path
-            d="M11 2H17V9H23V15H17V22H11V15H3V9H11V2Z"
-            fill="currentColor"
-            fillOpacity="0.85"
-          />
-        </svg>
+        <img src="logo.png" alt="Brand Mark" className="w-8 h-8" />  
         <span className="flex items-center">
           SYN
           <span className="inline-block mx-[1px] text-[#5B5B9A] font-black text-[20px]">
@@ -36,21 +26,20 @@ const Navbar = forwardRef(({ className = "" }, ref) => {
           NYS
         </span>
       </Link>
-
       {/* Right Navigation Links */}
-      <nav className="pointer-events-auto flex items-center gap-9 text-[#FF1E1E] text-[13px] font-medium tracking-[0.02em] uppercase">
-        <Link href="#about" className="hover:opacity-70 transition-opacity">
-          ABOUT
+      <nav className="pointer-events-auto flex items-center gap-9 text-[#FF1E1E] text-[2vh]  font-medium tracking-[0.02em] uppercase">
+        <Link href="#about" className="hover:opacity-70 transition-opacity text-[2vh] ">
+         <StaggerBlurEffect>ABOUT</StaggerBlurEffect>
         </Link>
         <Link
           href="#work"
           className="inline-flex items-center gap-1 hover:opacity-70 transition-opacity"
         >
-          EXPLORE OUR WORK
-          <span className="text-[14px] leading-none">↗</span>
+         <StaggerBlurEffect>EXPLORE OUR WORK ↗</StaggerBlurEffect>
+          
         </Link>
         <Link href="#contact" className="hover:opacity-70 transition-opacity">
-          CONTACT US
+          <StaggerBlurEffect>CONTACT US</StaggerBlurEffect>
         </Link>
       </nav>
     </header>

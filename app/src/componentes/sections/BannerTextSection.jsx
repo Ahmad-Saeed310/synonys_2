@@ -35,7 +35,7 @@ const BannerTextSection = forwardRef(
           {/* Line 4: Oversized SYNONYMS */}
           <div className="pt-8">
             <AnimatedText ref={brandRef} variant="heroDisplay" mask>
-              SYNONYMS
+              SYNONYS
             </AnimatedText>
           </div>
         </div>

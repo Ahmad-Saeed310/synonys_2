@@ -1,8 +1,8 @@
 "use client";
 
 import React, { forwardRef } from "react";
-import AnimatedText from "@/components/ui/AnimatedText";
-import BlueMarquee from "@/components/ui/BlueMarquee";
+import AnimatedText from "../ui/AnimatedIext";
+import BlueMarquee from "../ui/BlueMarquee";
 
 const HeroSection = forwardRef(
   ({ titleRef, marqueeRef, bottomLeftRef, bottomCenterRef, bottomRightRef }, ref) => {
@@ -24,7 +24,7 @@ const HeroSection = forwardRef(
           />
           <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
             <AnimatedText ref={titleRef} as="h1" variant="heroDisplay" mask>
-              SYNONYMS
+              SYNONYS
             </AnimatedText>
           </div>
         </div>
