@@ -4,7 +4,7 @@ import React, { forwardRef } from "react";
 
 const VARIANT_STYLES = {
   heroDisplay:
-    "font-black uppercase tracking-[-0.05em] leading-[0.85] text-[clamp(5.5rem,14.5vw,13.5rem)] text-black",
+    "font-black uppercase tracking-[-0.05em] leading-[0.85] text-[clamp(5.5rem,14.5vw,8rem)] text-black",
   statement:
     "tracking-[-0.03em] leading-[1.08] text-[clamp(2.25rem,4.3vw,4.15rem)] text-black",
   sectionTitle:

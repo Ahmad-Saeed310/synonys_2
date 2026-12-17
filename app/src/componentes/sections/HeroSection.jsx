@@ -18,7 +18,7 @@ const HeroSection = forwardRef(
         <div className="relative w-full flex items-center justify-center my-auto">
           <BlueMarquee
             ref={marqueeRef}
-            items={["ENGINEERED", "FOR", "", "FOR", "GROWTH"]}
+            items={["ENGINEERED", "FOR", "GROWTH","ENGINEERED", "FOR", "GROWTH"]}
             repeat={1}
             className="z-10"
           />

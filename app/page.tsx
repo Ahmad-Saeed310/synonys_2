@@ -10,6 +10,11 @@ import BannerTextSection from "./src/componentes/sections/BannerTextSection";
 import ProcessSection from "./src/componentes/sections/ProcessSection";
 import FooterSection from "./src/componentes/sections/FooterSection";
 
+import Carousel from "./src/componentes/sections/Carousel"; 
+import HeroGlass from "./src/componentes/sections/HeroGlass";
+
+
+
 export default function HomePage() {
   // Layout & Hero Refs
   const navRef = useRef(null);
@@ -46,7 +51,7 @@ export default function HomePage() {
   return (
     <main className="w-full bg-white text-black antialiased selection:bg-[#0088FF] selection:text-white">
       <Navbar ref={navRef} />
-
+<HeroGlass />
       <HeroSection
         ref={heroSectionRef}
         titleRef={heroTitleRef}
@@ -60,11 +65,11 @@ export default function HomePage() {
         centerImageRef={crtImageRef}
       />
 
-      <ProjectsSection
+      {/* <ProjectsSection
         ref={projectsSectionRef}
         galleryTrackRef={galleryTrackRef}
-      />
-
+      /> */}
+      <Carousel/>
       <StudioSection
         ref={studioSectionRef}
         cardRef={studioCardRef}
