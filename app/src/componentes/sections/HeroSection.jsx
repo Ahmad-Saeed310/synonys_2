@@ -1,21 +1,44 @@
 "use client";
 
+import { useRef } from "react";
 import React, { forwardRef } from "react";
 import AnimatedText from "../ui/AnimatedIext";
 import BlueMarquee from "../ui/BlueMarquee";
 
+import GlassLogoIcon from "../ui/carousel/GlassProvider";
+
+// Large in Hero
+
+
 const HeroSection = forwardRef(
   ({ titleRef, marqueeRef, bottomLeftRef, bottomCenterRef, bottomRightRef }, ref) => {
+  //  const logoRef = useRef(null); 
+  const heroContentRef = useRef(null);
     return (
       <section
-        ref={ref}
-        className="relative w-full h-screen min-h-[760px] bg-white flex flex-col justify-between pt-28 pb-10 overflow-hidden"
+      // ref={ref}
+      ref={heroContentRef}
+      className="relative w-full h-[100dvh]   bg-white flex flex-col justify-between pt-28 pb-10 overflow-hidden"
       >
         {/* Top Spacer to keep center vertically balanced */}
         <div className="h-6" />
 
+      {/* <GlassLogoIcon className="absolute" size={"50vh"} /> */}
+
+<GlassLogoIcon
+        targetRef={heroContentRef}
+        size={260}
+        refraction={1.25}
+        dispersion={0.85}
+        reflection={1.35}
+        spin={0.35}
+        liveCapture={true}
+        captureInterval={2}
+        followCursor
+        followDuration={0.5}
+      />
         {/* Center Band: Blue Bar + Overlapping Display Wordmark */}
-        <div className="relative w-full flex items-center justify-center my-auto">
+        <div  className="relative w-full flex items-center justify-center my-auto">
           <BlueMarquee
             ref={marqueeRef}
             items={["ENGINEERED", "FOR", "GROWTH","ENGINEERED", "FOR", "GROWTH"]}

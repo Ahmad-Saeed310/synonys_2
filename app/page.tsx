@@ -14,7 +14,6 @@ import Carousel from "./src/componentes/sections/Carousel";
 import HeroGlass from "./src/componentes/sections/HeroGlass";
 
 
-
 export default function HomePage() {
   // Layout & Hero Refs
   const navRef = useRef(null);
@@ -51,7 +50,7 @@ export default function HomePage() {
   return (
     <main className="w-full bg-white text-black antialiased selection:bg-[#0088FF] selection:text-white">
       <Navbar ref={navRef} />
-<HeroGlass />
+{/* <HeroGlass /> */}
       <HeroSection
         ref={heroSectionRef}
         titleRef={heroTitleRef}

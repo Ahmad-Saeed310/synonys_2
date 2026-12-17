@@ -1,8 +1,8 @@
-import FluidGlass from '../ui/carousel/FluidGlass';
+import LogoFluidGlass from "../ui/carousel/SynonysGlass";
 const HeroGlass = () => {
   return (
 <div style={{ width: '100%', height: '600px', position: 'relative' }}>
-  <FluidGlass
+  <LogoFluidGlass
     text="Look closer."
     src="/hero.jpg"
     shape="torus"

@@ -36,7 +36,7 @@ return (
     followCursor={false}
     autoplay={false}
     interval={4}
-    captureWheel
+    captureWheel={false}
 />
 </div>
 )
