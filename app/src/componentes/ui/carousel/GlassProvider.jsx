@@ -529,6 +529,7 @@ const GlassLogoIcon = forwardRef(
       };
 
       const frame = (now) => {
+        raf = 0;
         if (lost) return;
         const dt = clamp((now - last) / 1000, 0, 0.05);
         last = now;
@@ -596,7 +597,10 @@ const GlassLogoIcon = forwardRef(
         if (visible && !raf && !lost) {
           last = performance.now();
           raf = requestAnimationFrame(frame);
-        }
+        }else if (!visible && raf) {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
       });
       intersectionObserver.observe(wrapper);
 

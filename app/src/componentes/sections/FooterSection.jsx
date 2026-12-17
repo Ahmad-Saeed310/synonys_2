@@ -5,6 +5,8 @@ import Link from "next/link";
 import AnimatedText from "../ui/AnimatedIext";
 import BlueMarquee from "../ui/BlueMarquee";
 
+import TearTicket from '../ui/TearTicket';
+
 const NAV_ITEMS = ["Work", "Capabilities", "Studio", "Insights", "Contact"];
 const SOCIAL_ITEMS = ["Instagram", "Behance", "LinkedIn", "Awwwards"];
 
@@ -14,18 +16,18 @@ const FooterSection = forwardRef(
       <footer
         ref={ref}
         id="contact"
-        className="w-full bg-white pt-28 pb-10 flex flex-col justify-between"
+        className="w-full bg-white pt-28 pb-10 flex flex-col justify-between overflow-hidden"
       >
         {/* Top Centered Exhibition Ticket Card */}
         <div className="w-full flex justify-center pb-20 px-12">
           <div
             ref={ticketCardRef}
-            className="w-[460px] h-[300px] bg-[#141416] p-4 flex items-center justify-center shadow-xl"
+            className="w-[50vw] h-[50vh] bg-red-300  flex items-center justify-center shadow-xl"
           >
             {/* Tilted Ticket Graphic */}
-            <div className="w-full h-full bg-[#222225] rounded-2xl p-4 flex items-stretch justify-between rotate-[2.5deg] border border-white/10 text-white">
+            {/* <div className="w-full h-full bg-[#222225] rounded-2xl p-4 flex items-stretch justify-between rotate-[2.5deg] border border-white/10 text-white">
               {/* Left Gallery Preview */}
-              <div className="w-[62%] flex flex-col justify-between pr-3">
+              {/* <div className="w-[62%] flex flex-col justify-between pr-3">
                 <div className="w-full h-[78%] rounded-xl overflow-hidden bg-neutral-800">
                   <img
                     src="/images/gallery-ticket.jpg"
@@ -37,13 +39,13 @@ const FooterSection = forwardRef(
                   <span className="font-semibold">Spectrum</span>
                   <span className="text-white/50 text-[11px]">14 Nov</span>
                 </div>
-              </div>
+              </div> */}
 
               {/* Dotted Perforation Divider */}
-              <div className="border-l-2 border-dotted border-black/70 my-1" />
+              {/* <div className="border-l-2 border-dotted border-black/70 my-1" /> */}
 
               {/* Right Ticket Stub */}
-              <div className="w-[34%] pl-3 py-2 flex flex-col justify-between">
+              {/* <div className="w-[34%] pl-3 py-2 flex flex-col justify-between">
                 <div>
                   <p className="font-semibold text-[15px] leading-tight">
                     Admit one
@@ -55,8 +57,49 @@ const FooterSection = forwardRef(
                   </p>
                 </div>
                 <p className="text-[11px] text-white/50">No. 284619</p>
-              </div>
-            </div>
+              </div> */}
+            {/* </div> */}
+            {/* import TearTicket from './TearTicket'; */}
+
+<TearTicket
+  image="/spectrum.jpg"
+  imageAlt="Visitors in a walkway of coloured glass"
+  stub={
+    <div>
+      <h3>Admit one</h3>
+      <p>Rooftop gallery · Until 30 Nov</p>
+      <span>No. 284619</span>
+    </div>
+  }
+  orientation="horizontal"
+  scrim
+  imageRadius={8}
+  onTear={() => markAsUsed(ticket.id)}
+  width={460}
+  height={250}
+  stubSize={150}
+  radius={16}
+  holes={12}
+  holeSize={6}
+  notch={3}
+  roughness={0}
+  tearAngle={30}
+  stretch={30}
+  resistance={0.45}
+  rotate={4}
+  tilt
+  tiltMax={9}
+  tiltReach={260}
+  parallax={6}
+  perspective={1000}
+  background="#1c1c1e"
+  color="#f5f5f5"
+  border
+  borderWidth={1}
+  recenter
+>
+  <span>Spectrum</span>
+</TearTicket> 
           </div>
         </div>
 
