@@ -11,9 +11,9 @@ export default function Page() {
       {!loaded && <SynonysLoader onComplete={() => setLoaded(true)} />}
 
       {/* Your page content */}
-      <section className="flex min-h-screen items-center justify-center">
+      {/* <section className="flex min-h-screen items-center justify-center">
         <h1 className="text-6xl font-bold">Welcome</h1>
-      </section>
+      </section> */}
     </main>
   );
 }

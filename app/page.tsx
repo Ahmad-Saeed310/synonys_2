@@ -14,7 +14,18 @@ import Carousel from "./src/componentes/sections/Carousel";
 import HeroGlass from "./src/componentes/sections/HeroGlass";
 
 
-export default function HomePage() {
+
+
+import { useState } from "react";
+// import Navbar from "@/components/Navbar";
+import SynonysLoader from "./src/componentes/ui/Loading/Loading";
+
+// export default function Page() {
+  
+  
+  
+  export default function HomePage() {
+  const [loaded, setLoaded] = useState(false);
   // Layout & Hero Refs
   const navRef = useRef(null);
   const heroSectionRef = useRef(null);
@@ -47,9 +58,23 @@ export default function HomePage() {
   const ticketCardRef = useRef(null);
   const footerWordmarkRef = useRef(null);
 
+
+
+
   return (
     <main className="w-full bg-white text-black antialiased selection:bg-[#0088FF] selection:text-white">
-      <Navbar ref={navRef} />
+      {/* <Navbar ref={navRef} /> */}
+       {/* return ( */}
+    {/* <main className="relative min-h-screen bg-white"> */}
+      <Navbar brandVisible={loaded} />
+
+      {!loaded && (
+        <SynonysLoader
+          onComplete={() => setLoaded(true)}
+          boxClassName="bg-[#5B5B9A]"
+          textClassName="text-[#5B5B9A]"
+        />
+      )}
 {/* <HeroGlass /> */}
       <HeroSection
         ref={heroSectionRef}

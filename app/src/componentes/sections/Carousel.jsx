@@ -6,8 +6,8 @@ const items = [
   { src: 'postThree.png', alt: 'A chrome sculpture', title: 'Iridescence' },
   { src: 'image.png', alt: 'A figure on a white set', title: 'White Room' },
   { src: 'postTwo.png', alt: 'A clay bust in profile', title: 'Clay Study', subtitle: 'Studio 04' },
-  { src: 'postThree.png', alt: 'A chrome sculpture', title: 'Iridescence' },
-  { src: 'image.png', alt: 'A figure on a white set', title: 'White Room' },
+  { src: 'postFour.png', alt: 'A chrome sculpture', title: 'Iridescence' },
+  { src: 'postFive.png', alt: 'A figure on a white set', title: 'White Room' },
   { src: 'postTwo.png', alt: 'A clay bust in profile', title: 'Clay Study', subtitle: 'Studio 04' }
 ];
 

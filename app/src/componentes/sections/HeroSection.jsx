@@ -9,39 +9,48 @@ import GlassLogoIcon from "../ui/carousel/GlassProvider";
 
 // Large in Hero
 
-
 const HeroSection = forwardRef(
-  ({ titleRef, marqueeRef, bottomLeftRef, bottomCenterRef, bottomRightRef }, ref) => {
-  //  const logoRef = useRef(null); 
-  const heroContentRef = useRef(null);
+  (
+    { titleRef, marqueeRef, bottomLeftRef, bottomCenterRef, bottomRightRef },
+    ref,
+  ) => {
+    //  const logoRef = useRef(null);
+    const heroContentRef = useRef(null);
     return (
       <section
-      // ref={ref}
-      ref={heroContentRef}
-      className="relative w-full h-[100dvh]   bg-white flex flex-col justify-between pt-28 pb-10 overflow-hidden"
+        // ref={ref}
+        ref={heroContentRef}
+        className="relative w-full h-[100dvh]   bg-red-300 flex flex-col justify-between pt-28 pb-10 overflow-hidden"
       >
         {/* Top Spacer to keep center vertically balanced */}
-        <div className="h-6" />
+        <div className="h" />
 
-      {/* <GlassLogoIcon className="absolute" size={"50vh"} /> */}
+        {/* <GlassLogoIcon className="absolute" size={"50vh"} /> */}
 
-<GlassLogoIcon
-        targetRef={heroContentRef}
-        size={260}
-        refraction={1.25}
-        dispersion={0.85}
-        reflection={1.35}
-        spin={0.35}
-        liveCapture={true}
-        captureInterval={2}
-        followCursor
-        followDuration={0.5}
-      />
+        <GlassLogoIcon
+          targetRef={heroContentRef}
+          size={260}
+          refraction={1.25}
+          dispersion={0.85}
+          reflection={1.35}
+          spin={0.35}
+          liveCapture={true}
+          captureInterval={2}
+          followCursor
+          followDuration={0.5}
+        />
         {/* Center Band: Blue Bar + Overlapping Display Wordmark */}
-        <div  className="relative w-full flex items-center justify-center my-auto">
+        <div className="relative w-full flex items-center justify-center my-auto">
           <BlueMarquee
             ref={marqueeRef}
-            items={["ENGINEERED", "FOR", "GROWTH","ENGINEERED", "FOR", "GROWTH"]}
+            items={[
+              "ENGINEERED",
+              "FOR",
+              "GROWTH",
+              "ENGINEERED",
+              "FOR",
+              "GROWTH",
+            ]}
             repeat={1}
             className="z-10"
           />
@@ -68,7 +77,11 @@ const HeroSection = forwardRef(
             INDEPENDENT DIGITAL DESIGN STUDIO &bull; EST. 2026
           </AnimatedText>
 
-          <AnimatedText ref={bottomRightRef} variant="microBold" className="text-right">
+          <AnimatedText
+            ref={bottomRightRef}
+            variant="microBold"
+            className="text-right"
+          >
             HERE TO MAKE
             <br />
             AN IMPRESSION
@@ -76,7 +89,7 @@ const HeroSection = forwardRef(
         </div>
       </section>
     );
-  }
+  },
 );
 
 HeroSection.displayName = "HeroSection";

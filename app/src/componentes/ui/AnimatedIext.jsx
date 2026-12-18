@@ -12,7 +12,7 @@ const VARIANT_STYLES = {
   subHeadline:
     "font-bold tracking-[-0.03em] leading-[1.08] text-[clamp(1.25rem,1.85vw,1.75rem)] text-black",
   microBold:
-    "font-bold uppercase tracking-[-0.02em] leading-[0.95] text-[13px] text-black",
+    "font-bold uppercase tracking-[-0.07em] leading-[0.9] text-[4vh] text-black",
   microCaption:
     "font-semibold tracking-[-0.01em] leading-[1.15] text-[10px] text-black",
   bannerLine:

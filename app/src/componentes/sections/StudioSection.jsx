@@ -47,7 +47,7 @@ const StudioSection = forwardRef(
             className="relative w-full h-[540px] overflow-hidden bg-neutral-950"
           >
             <img
-              src="/images/persian-rug.jpg"
+              src="imbalof.png"
               alt="Digital Art Direction"
               className="w-full h-full object-cover"
             />
