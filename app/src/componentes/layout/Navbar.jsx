@@ -37,7 +37,7 @@ const Navbar = forwardRef(({ className = "", brandVisible = true }, ref) => {
       </Link>
 
       {/* Right Navigation Links */}
-      <nav className="pointer-events-auto flex items-center gap-9 text-[#FF1E1E] text-[2vh] font-medium tracking-[0.02em] uppercase">
+      <nav className="pointer-events-auto flex items-center gap-9 text-stone-900 text-[2vh] font-medium tracking-[0.02em] uppercase">
         <Link href="#about" className="hover:opacity-70 transition-opacity text-[2vh]">
           <StaggerBlurEffect>ABOUT</StaggerBlurEffect>
         </Link>

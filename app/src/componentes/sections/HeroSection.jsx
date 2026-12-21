@@ -20,7 +20,7 @@ const HeroSection = forwardRef(
       <section
         // ref={ref}
         ref={heroContentRef}
-        className="relative w-full h-[100dvh]   bg-red-300 flex flex-col justify-between pt-28 pb-10 overflow-hidden"
+        className="relative w-full h-[100dvh]  flex flex-col justify-between pt-28 pb-10 overflow-hidden"
       >
         {/* Top Spacer to keep center vertically balanced */}
         <div className="h" />
@@ -63,9 +63,9 @@ const HeroSection = forwardRef(
 
         {/* Bottom Metadata Row */}
         <div className="w-full px-12 flex items-end justify-between">
-          <AnimatedText ref={bottomLeftRef} variant="microBold">
+          <AnimatedText ref={bottomLeftRef} variant="microBold"    >
             NOT HERE
-            <br />
+            {/* <br /> */}
             TO FIT IN
           </AnimatedText>
 
@@ -73,6 +73,8 @@ const HeroSection = forwardRef(
             ref={bottomCenterRef}
             variant="microBold"
             className="text-[11px] tracking-[0.01em]"
+            stagger={0.07}
+            mask
           >
             INDEPENDENT DIGITAL DESIGN STUDIO &bull; EST. 2026
           </AnimatedText>
@@ -81,9 +83,11 @@ const HeroSection = forwardRef(
             ref={bottomRightRef}
             variant="microBold"
             className="text-right"
+            mask
+            stagger={0.07}
           >
             HERE TO MAKE
-            <br />
+            {/* <br /> */}
             AN IMPRESSION
           </AnimatedText>
         </div>

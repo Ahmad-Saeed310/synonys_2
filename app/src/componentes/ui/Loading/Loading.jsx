@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 const LETTERS = ["S", "Y", "N", "O", "N", "Y", "S"];
+const CENTER_INDEX = 3; // "O"
 
 // Reveal order: O -> both Ys -> both Ns -> both Ss
 const REVEAL_GROUPS = [
@@ -34,27 +35,43 @@ export default function SynonysLoader({
       const boxes = boxesRef.current.filter(Boolean);
       const word = wordRef.current;
       const bg = bgRef.current;
+      const centerCol = cols[CENTER_INDEX];
 
-      // Start state: columns at y: -50, boxes covering letters
-      gsap.set(cols, { opacity: 1, y: -50 });
-      gsap.set(boxes, { scaleY: 1, transformOrigin: "top center" });
+      if (!centerCol) return;
 
-      // 1. Continuous staggered vertical movement (-50 <-> 50)
-      const moveTweens = cols.map((col, i) =>
-        gsap.to(col, {
-          opacity: 1,
-          y: 50,
-          duration: 0.25,
-          delay: i * 0.06,
-          ease: "power1.inOut",
-          repeat: -1,
-          yoyo: true,
-        })
-      );
+      // Measure each column's exact horizontal offset back to the center "O"
+      const centerRect = centerCol.getBoundingClientRect();
+      const centerX = centerRect.left + centerRect.width / 2;
+      const offsetsToCenter = cols.map((col) => {
+        const r = col.getBoundingClientRect();
+        return centerX - (r.left + r.width / 2);
+      });
 
-      // 2. Stop -> Settle -> Reveal -> Fly to Navbar
-      const revealTl = gsap.timeline({
-        delay: 0.45 * 2.5,
+      const otherCols = cols.filter((_, i) => i !== CENTER_INDEX);
+
+      // Start state: center box ready to unfold, side boxes tucked cleanly behind it
+      gsap.set(centerCol, {
+        x: 0,
+        y: 0,
+        opacity: 1,
+        scaleY: 0,
+        transformOrigin: "top top",
+      });
+      gsap.set(otherCols, {
+        x: (i) => {
+          const originalIdx = i >= CENTER_INDEX ? i + 1 : i;
+          return offsetsToCenter[originalIdx];
+        },
+        y: 0,
+        opacity: 0,
+        scaleY: 0.4,
+        transformOrigin: "center center",
+      });
+      gsap.set(boxes, {
+        clipPath: "inset(0% 0% 0% 0%)",
+      });
+
+      const tl = gsap.timeline({
         onComplete: () => {
           const target = document.querySelector(targetSelector);
 
@@ -62,7 +79,7 @@ export default function SynonysLoader({
             gsap.to(containerRef.current, {
               opacity: 0,
               duration: 0.5,
-              ease: "power4.inOut",
+              ease: "power3.inOut",
               onComplete: () => onComplete?.(),
             });
             return;
@@ -78,7 +95,7 @@ export default function SynonysLoader({
           const targetScale = targetRect.width / Math.max(wordRect.width, 1);
 
           const dockTl = gsap.timeline({
-            delay: 0.25,
+            delay: 0.2,
             onComplete: () => {
               if (containerRef.current) {
                 containerRef.current.style.pointerEvents = "none";
@@ -88,15 +105,7 @@ export default function SynonysLoader({
           });
 
           dockTl
-            .to(
-              bg,
-              {
-                opacity: 0,
-                duration: 0.65,
-                ease: "power3.inOut",
-              },
-              0
-            )
+            .to(bg, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 0)
             .to(
               word,
               {
@@ -109,41 +118,81 @@ export default function SynonysLoader({
               },
               0
             )
-            .to(
-              cols,
-              {
-                color: "#5B5B9A",
-                duration: 0.65,
-                ease: "power3.inOut",
-              },
-              0
-            );
+            .to(cols, { color: "#5B5B9A", duration: 0.6, ease: "power2.inOut" }, 0);
         },
       });
 
-      // Step A: Stop all movement and wait until every column settles at y: 0
-      revealTl
-        .add(() => {
-          moveTweens.forEach((t) => t.kill());
-        })
-        .to(cols, {
-          opacity: 1,
-          y: 0,
-          duration: 0.45,
-          ease: "power4.inOut",
-        });
+      // 1. Center box ("O") unfolds smoothly along Y
+      tl.to(centerCol, {
+        scaleY: 1,
+        duration: 0.45,
+        ease: "power3.out",
+      });
 
-      // Step B: Only AFTER settling completes, reveal the letters in order
+      // 2. Side boxes glide out from behind center while unfolding to full height
+      tl.to(
+        otherCols,
+        {
+          opacity: 1,
+          x: 0,
+          scaleY: 1,
+          duration: 0.6,
+          ease: "power4.inOut",
+          // stagger: {
+          //   each: 0.055,
+          //   from: "center",
+          // },
+        },
+        "-=0.18"
+      );
+
+      // 3. First fluid wave -> settle cleanly at y: 0
+      tl.to(
+        cols,
+        {
+          y: -66,
+          duration: 0.3,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: 1,
+          stagger: {
+            each: 0.045,
+            from: "start",
+          },
+        },
+        "+=0.08"
+      );
+
+      // Short intentional beat between wave sets
+      tl.to({}, { duration: 0.8 });
+
+      // 4. Two fluid waves -> settle cleanly at y: 0
+      tl.to(cols, {
+        y: -66,
+        duration: 0.28,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: 3, // 2 full up-down waves
+        stagger: {
+          each: 0.045,
+          from: "start",
+        },
+      });
+
+      // Short beat before reveal
+      tl.to({}, { duration: 0.14 });
+
+      // 5. Curtain reveal (no squishing): O -> both Ys -> both Ns -> both Ss
       REVEAL_GROUPS.forEach((group, idx) => {
         const targetBoxes = group.map((i) => boxes[i]).filter(Boolean);
-        revealTl.to(
+        tl.to(
           targetBoxes,
           {
-            scaleY: 0,
-            duration: 0.55,
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: 0.5,
             ease: "power4.inOut",
           },
-          idx === 0 ? "+=0.05" : "-=0.1"
+          idx === 0 ? "+=0.02" : "-=0.22"
         );
       });
     },
@@ -169,6 +218,7 @@ export default function SynonysLoader({
               colsRef.current[index] = el;
             }}
             className="relative flex h-16 w-12 items-center justify-center will-change-transform sm:h-24 sm:w-16 md:h-28 md:w-20"
+            style={{ zIndex: index === CENTER_INDEX ? 10 : 5 - Math.abs(index - CENTER_INDEX) }}
           >
             <span
               className={`select-none text-4xl font-black tracking-tight sm:text-6xl md:text-7xl ${textClassName}`}
@@ -180,7 +230,7 @@ export default function SynonysLoader({
               ref={(el) => {
                 boxesRef.current[index] = el;
               }}
-              className={`absolute inset-0 will-change-transform ${boxClassName}`}
+              className={`absolute inset-0 will-change-[clip-path] ${boxClassName}`}
             />
           </div>
         ))}
