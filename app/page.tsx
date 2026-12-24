@@ -18,7 +18,7 @@ import HeroGlass from "./src/componentes/sections/HeroGlass";
 
 import { useState } from "react";
 // import Navbar from "@/components/Navbar";
-import SynonysLoader from "./src/componentes/ui/Loading/Loading";
+// import SynonysLoader from "./src/componentes/ui/Loading/Loading";
 
 // export default function Page() {
   
@@ -68,13 +68,13 @@ import SynonysLoader from "./src/componentes/ui/Loading/Loading";
     {/* <main className="relative min-h-screen bg-white"> */}
       <Navbar brandVisible={loaded} />
 
-      {!loaded && (
+      {/* {!loaded && (
         <SynonysLoader
           onComplete={() => setLoaded(true)}
           boxClassName="bg-[#5B5B9A]"
           textClassName="text-[#5B5B9A]"
         />
-      )}
+      )} */}
 {/* <HeroGlass /> */}
       <HeroSection
         ref={heroSectionRef}

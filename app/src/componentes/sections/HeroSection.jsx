@@ -5,7 +5,7 @@ import Text from "../ui/Components/text";
 
 import { useRef } from "react";
 import React, { forwardRef } from "react";
-import AnimatedText from "../ui/AnimatedIext";
+// import Text from "../ui/AnimatedIext";
 import BlueMarquee from "../ui/BlueMarquee";
 
 import GlassLogoIcon from "../ui/carousel/GlassProvider";
@@ -61,31 +61,27 @@ const HeroSection = forwardRef(
             <Text  classname="text-black text text-[20vh] font-bold tracking-[-0.02em] leading-[1.08]">
               SYNONYS
             </Text>
-            {/* <AnimatedText ref={titleRef} as="h1" variant="heroDisplay" mask>
+            {/* <Text ref={titleRef} as="h1" variant="heroDisplay" mask>
               SYNONYS
-            </AnimatedText> */}
+            </Text> */}
           </div>
         </div>
 
         {/* Bottom Metadata Row */}
         <div className="w-full px-12 flex items-end justify-between">
-          <AnimatedText ref={bottomLeftRef} variant="microBold"    >
+          <Text classname="text-black text-[4vh] text font-bold tracking-[-0.02em] leading-[1.08]">   
             NOT HERE
             <br />
             TO FIT IN
-          </AnimatedText>
+          </Text>
 
-          <AnimatedText
-            ref={bottomCenterRef}
-            variant="microBold"
-            className="text-[11px] tracking-[0.01em]"
-            stagger={0.07}
-            mask
+          <Text
+           classname="text-black text-[2vh]  font-bold tracking-[-0.02em] leading-[1.08]"
           >
             INDEPENDENT DIGITAL DESIGN STUDIO &bull; EST. 2026
-          </AnimatedText>
+          </Text>
 
-          {/* <AnimatedText
+          {/* <Text
             ref={bottomRightRef}
             variant="microBold"
             className="text-right"
@@ -95,7 +91,7 @@ const HeroSection = forwardRef(
             HERE TO MAKE
             {/* <br /> 
             AN IMPRESSION
-          </AnimatedText> */}
+          </Text> */}
            <Text  classname="text-black text-[4vh] text font-bold tracking-[-0.02em] leading-[1.08]">
               HERE TO MAKE <br/> AN IMPRESSION
             </Text>
