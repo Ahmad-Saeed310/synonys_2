@@ -151,6 +151,7 @@ export default function SynonysLoader({
         cols,
         {
           y: -66,
+          scale: 1.1,
           duration: 0.3,
           ease: "sine.inOut",
           yoyo: true,
@@ -168,10 +169,12 @@ export default function SynonysLoader({
 
       // 4. Two fluid waves -> settle cleanly at y: 0
       tl.to(cols, {
+        scale: 1.3,
         y: -66,
-        duration: 0.28,
+        duration: 0.18,
         ease: "sine.inOut",
         yoyo: true,
+        
         repeat: 3, // 2 full up-down waves
         stagger: {
           each: 0.045,

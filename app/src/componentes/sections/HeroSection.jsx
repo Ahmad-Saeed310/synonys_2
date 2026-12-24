@@ -1,5 +1,8 @@
 "use client";
 
+// text test
+import Text from "../ui/Components/text";
+
 import { useRef } from "react";
 import React, { forwardRef } from "react";
 import AnimatedText from "../ui/AnimatedIext";
@@ -54,10 +57,13 @@ const HeroSection = forwardRef(
             repeat={1}
             className="z-10"
           />
-          <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-            <AnimatedText ref={titleRef} as="h1" variant="heroDisplay" mask>
+          <div className="absolute inset-0  z-20 flex items-center justify-center pointer-events-none">
+            <Text  classname="text-black text text-[20vh] font-bold tracking-[-0.02em] leading-[1.08]">
               SYNONYS
-            </AnimatedText>
+            </Text>
+            {/* <AnimatedText ref={titleRef} as="h1" variant="heroDisplay" mask>
+              SYNONYS
+            </AnimatedText> */}
           </div>
         </div>
 
@@ -65,7 +71,7 @@ const HeroSection = forwardRef(
         <div className="w-full px-12 flex items-end justify-between">
           <AnimatedText ref={bottomLeftRef} variant="microBold"    >
             NOT HERE
-            {/* <br /> */}
+            <br />
             TO FIT IN
           </AnimatedText>
 
@@ -79,7 +85,7 @@ const HeroSection = forwardRef(
             INDEPENDENT DIGITAL DESIGN STUDIO &bull; EST. 2026
           </AnimatedText>
 
-          <AnimatedText
+          {/* <AnimatedText
             ref={bottomRightRef}
             variant="microBold"
             className="text-right"
@@ -87,9 +93,12 @@ const HeroSection = forwardRef(
             stagger={0.07}
           >
             HERE TO MAKE
-            {/* <br /> */}
+            {/* <br /> 
             AN IMPRESSION
-          </AnimatedText>
+          </AnimatedText> */}
+           <Text  classname="text-black text-[4vh] text font-bold tracking-[-0.02em] leading-[1.08]">
+              HERE TO MAKE <br/> AN IMPRESSION
+            </Text>
         </div>
       </section>
     );
