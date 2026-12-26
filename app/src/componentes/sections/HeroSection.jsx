@@ -5,7 +5,11 @@ import Text from "../ui/Components/text";
 
 import { useRef } from "react";
 import React, { forwardRef } from "react";
+<<<<<<< HEAD
 // import AnimatedText from "../ui/AnimatedIext";
+=======
+// import Text from "../ui/AnimatedIext";
+>>>>>>> 41baf656c71b94607ab2d505c67e3e6edc309b43
 import BlueMarquee from "../ui/BlueMarquee";
 
 import GlassLogoIcon from "../ui/carousel/GlassProvider";
@@ -69,18 +73,26 @@ const HeroSection = forwardRef(
 
         {/* Bottom Metadata Row */}
         <div className="w-full px-12 flex items-end justify-between">
+<<<<<<< HEAD
           <Text  variant="microBold"   >
+=======
+          <Text classname="text-black text-[4vh] text font-bold tracking-[-0.02em] leading-[1.08]">   
+>>>>>>> 41baf656c71b94607ab2d505c67e3e6edc309b43
             NOT HERE
             <br />
             TO FIT IN
           </Text>
 
           <Text
+<<<<<<< HEAD
             ref={bottomCenterRef}
             variant="microCaption"
             // className="text-[11px] tracking-[0.01em]"
             stagger={0.07}
             mask
+=======
+           classname="text-black text-[2vh]  font-bold tracking-[-0.02em] leading-[1.08]"
+>>>>>>> 41baf656c71b94607ab2d505c67e3e6edc309b43
           >
             INDEPENDENT DIGITAL DESIGN STUDIO &bull; EST. 2026
           </Text>
@@ -96,7 +108,11 @@ const HeroSection = forwardRef(
             {/* <br /> 
             AN IMPRESSION
           </Text> */}
+<<<<<<< HEAD
            <Text  variant="microBold">
+=======
+           <Text  classname="text-black text-[4vh] text font-bold tracking-[-0.02em] leading-[1.08]">
+>>>>>>> 41baf656c71b94607ab2d505c67e3e6edc309b43
               HERE TO MAKE <br/> AN IMPRESSION
             </Text>
         </div>

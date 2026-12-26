@@ -18,7 +18,7 @@ import HeroGlass from "./src/componentes/sections/HeroGlass";
 
 import { useState } from "react";
 // import Navbar from "@/components/Navbar";
-import SynonysLoader from "./src/componentes/ui/Loading/Loading";
+// import SynonysLoader from "./src/componentes/ui/Loading/Loading";
 
 // export default function Page() {
   
