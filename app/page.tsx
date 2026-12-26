@@ -27,7 +27,7 @@ import SynonysLoader from "./src/componentes/ui/Loading/Loading";
   export default function HomePage() {
   const [loaded, setLoaded] = useState(false);
   // Layout & Hero Refs
-  const navRef = useRef(null);
+  // const navRef = useRef(null);
   const heroSectionRef = useRef(null);
   const heroTitleRef = useRef(null);
   const heroMarqueeRef = useRef(null);
@@ -68,13 +68,13 @@ import SynonysLoader from "./src/componentes/ui/Loading/Loading";
     {/* <main className="relative min-h-screen bg-white"> */}
       <Navbar brandVisible={loaded} />
 
-      {!loaded && (
+      {/* {!loaded && (
         <SynonysLoader
           onComplete={() => setLoaded(true)}
           boxClassName="bg-[#5B5B9A]"
           textClassName="text-[#5B5B9A]"
         />
-      )}
+      )} */}
 {/* <HeroGlass /> */}
       <HeroSection
         ref={heroSectionRef}

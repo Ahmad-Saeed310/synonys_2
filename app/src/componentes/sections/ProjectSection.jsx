@@ -3,6 +3,8 @@
 import React, { forwardRef } from "react";
 import AnimatedText from "../ui/AnimatedIext";
 
+import Text from "../ui/Components/test";
+
 const DEFAULT_PROJECTS = [
   { id: 1, title: "Abstract Ribbon", image: "/images/project-1.jpg", curve: "left" },
   { id: 2, title: "Plaster", image: "/images/project-2.jpg", curve: "none" },
@@ -20,21 +22,21 @@ const ProjectsSection = forwardRef(
           className="w-full px-12 pb-12 grid grid-cols-12 items-start gap-6"
         >
           <div className="col-span-5">
-            <AnimatedText as="h2" variant="sectionTitle">
+            <Text as="h2" variant="sectionTitle">
               Selected work
-            </AnimatedText>
+            </Text>
           </div>
 
           <div className="col-span-4">
-            <AnimatedText as="p" variant="subHeadline">
+            <Text as="p" variant="subHeadline">
               Selected experiments.
               <br />
               Real-world ambitions.
-            </AnimatedText>
+            </Text>
           </div>
 
           <div className="col-span-3 flex justify-end">
-            <AnimatedText
+            <Text
               as="p"
               variant="microCaption"
               className="text-right max-w-[260px]"
@@ -42,7 +44,7 @@ const ProjectsSection = forwardRef(
               A collection of ideas, identities, and digital experiences brought
               to life through curiosity, precision, and a refusal to settle for
               the obvious.
-            </AnimatedText>
+            </Text>
           </div>
         </div>
 
@@ -75,14 +77,14 @@ const ProjectsSection = forwardRef(
 
           {/* Active Project Label */}
           <div className="w-full text-center mt-4">
-            <AnimatedText
+            <Text
               ref={activeTitleRef}
               as="h3"
               variant="subHeadline"
               className="text-white text-[22px]"
             >
               Plaster
-            </AnimatedText>
+            </Text>
           </div>
         </div>
       </section>

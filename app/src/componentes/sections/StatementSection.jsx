@@ -1,9 +1,15 @@
 "use client";
 
+import Image from 'next/image'
+
 import React, { forwardRef } from "react";
 import AnimatedText from "../ui/AnimatedIext";
 
-import Image from "../ui/Components/test";
+// import Image from "../ui/Components/test"
+
+import Text from "../ui/Components/text";
+
+// import Image from "../ui/Components/test";
 
 const StatementSection = forwardRef(
   ({ statementRef, inlineBoxRefs = [], centerImageRef, captionLeftRef, captionRightRef }, ref) => {
@@ -11,17 +17,17 @@ const StatementSection = forwardRef(
       <section
         ref={ref}
         id="about"
-        className="relative w-full min-h-screen bg-white pt-36 pb-12 px-12 flex flex-col justify-between"
+        className="relative w-full min-h-screen bg-red-300 pt-36 pb-12 px-12 flex flex-col justify-between"
       >
         {/* Large Editorial Statement with Inline Reveal Slots */}
         <div className="max-w-[1320px] mx-auto w-full">
-          <AnimatedText ref={statementRef} as="h2" variant="statement" className="font-light">
+          <Text  variant="statement">
             at <strong className="font-bold">SYNONYS</strong>, we bring{" "}
             {/* <span
               ref={inlineBoxRefs[0]}
               className="inline-block align-middle w-[165px] h-[54px] bg-black mx-2 -mt-2"
             />{" "} */}
-            <img src="graphic.png" alt="Inline Image" className="inline-block align-middle w-[165px] h-[54px] mx-2 -mt-2" />
+            <Image src="/graphic.png" alt="Inline Image" fill={true} className="inline-block align-middle w-[165px] h-[54px] mx-2 -mt-2" />
             {/* <span
               ref={inlineBoxRefs[0]}
               className="inline-block align-middle w-[165px] h-[54px] bg-black mx-2 -mt-2"
@@ -34,7 +40,7 @@ const StatementSection = forwardRef(
               ref={inlineBoxRefs[1]}
               className="inline-block align-middle w-[165px] h-[54px] bg-black mx-2 -mt-2"
             /> */}
-                        <img src="craft.png" alt="Inline Image" className="inline-block bg-auto align-middle w-[13vw] h-[9vh] mx-2 -mt-2" />
+                        <Image src="/craft.png" fill={true} alt="Inline Image" className="inline-block bg-auto align-middle w-[13vw] h-[9vh] mx-2 -mt-2" />
 
             <br />
             together to create websites that don&apos;t just
@@ -44,15 +50,15 @@ const StatementSection = forwardRef(
               ref={inlineBoxRefs[2]}
               className="inline-block align-middle w-[165px] h-[54px] bg-black mx-2 -mt-2"
             />{" "} */}
-                        <img src="impression.png" alt="Inline Image" className="inline-block align-middle w-[13vw] h-[9vh] mx-2 -mt-2" />
+                        <Image src="/impression.png" fill={true} alt="Inline Image" className="inline-block align-middle w-[13vw] h-[9vh] mx-2 -mt-2" />
 
             <strong className="font-bold">leave an impression.</strong>
-          </AnimatedText>
+          </Text>
         </div>
 
         {/* Bottom Area: Left Caption + Centered CRT Monitor Card + Right Motto */}
         <div className="relative w-full mt-14 flex items-end justify-between">
-          <AnimatedText
+          <Text
             ref={captionLeftRef}
             variant="subHeadline"
             className="text-[18px] leading-[1.1] max-w-[230px]"
@@ -60,7 +66,7 @@ const StatementSection = forwardRef(
             Animation of text coming
             <br />
             out of images
-          </AnimatedText>
+          </Text>
 
           {/* Center Media Container */}
           <div
@@ -73,17 +79,18 @@ const StatementSection = forwardRef(
               className="w-full h-full object-cover"
             /> */}
             <Image
-              img="goodApple.png"
+              src="/goodApple.png"
+              fill={true}
               alt="Retro CRT monitor on mid-century desk"
               className="w-full h-full object-contain"
             />
           </div>
 
-          <AnimatedText ref={captionRightRef} variant="microBold" className="text-right">
+          <Text  variant="microBold" >
             HERE TO MAKE
             <br />
             AN IMPRESSION
-          </AnimatedText>
+          </Text>
         </div>
       </section>
     );
