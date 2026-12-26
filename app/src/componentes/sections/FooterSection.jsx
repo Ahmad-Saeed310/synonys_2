@@ -1,8 +1,10 @@
 "use client";
 
+import Text from "../ui/Components/text"
+
 import React, { forwardRef } from "react";
 import Link from "next/link";
-import AnimatedText from "../ui/AnimatedIext";
+// import Text from "../ui/AnimatedIext";
 import BlueMarquee from "../ui/BlueMarquee";
 
 import TearTicket from '../ui/TearTicket';
@@ -117,13 +119,13 @@ const FooterSection = forwardRef(
             {NAV_ITEMS.map((item) => (
               <li key={item}>
                 <Link href={`#${item.toLowerCase()}`}>
-                  <AnimatedText
+                  <Text
                     as="span"
                     variant="subHeadline"
                     className="text-[22px] leading-[1.05] hover:opacity-60 transition-opacity"
                   >
                     {item}
-                  </AnimatedText>
+                  </Text>
                 </Link>
               </li>
             ))}
@@ -131,9 +133,9 @@ const FooterSection = forwardRef(
 
           {/* Center Giant Brand Wordmark + Legal Row */}
           <div className="flex flex-col items-start">
-            <AnimatedText ref={wordmarkRef} as="div" variant="heroDisplay" mask>
+            <Text ref={wordmarkRef} as="div" variant="heroDisplay" mask>
               SYNONYS
-            </AnimatedText>
+            </Text>
             <div className="w-full flex items-center justify-between pt-3 text-[12px] font-bold text-black">
               <span>We make the digital space a little less predictable.</span>
               <span>&copy; 2026 SYNONYS. ALL RIGHTS RESERVED.</span>
@@ -149,13 +151,13 @@ const FooterSection = forwardRef(
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <AnimatedText
+                  <Text
                     as="span"
                     variant="subHeadline"
                     className="text-[22px] leading-[1.05] hover:opacity-60 transition-opacity"
                   >
                     {social}
-                  </AnimatedText>
+                  </Text>
                 </a>
               </li>
             ))}

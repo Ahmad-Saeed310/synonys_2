@@ -12,7 +12,7 @@ const items = [
 ];
 
 return (
-<div style={{ width: '100%', height: '560px', position: 'relative' }}>
+<div style={{ width: '100%', height: '100%', position: 'relative' }}>
   <FlexCarousel
     items={items}
     preset="liquid"
